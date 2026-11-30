@@ -1,9 +1,33 @@
 from typing import Any, TypedDict
 
 
+class Filters(TypedDict):
+    min_subs: int
+    max_subs: int
+    max_days_since_upload: int
+
+
+class QueriesConfig(TypedDict):
+    segment: str
+    site: str
+    formats: list[str]
+    tools: list[str]
+    exclude: list[str]
+    filters: Filters
+
+
 class Candidate(TypedDict):
     url: str
     title: str
+    found_by: str
+
+
+class QualifiedChannel(TypedDict):
+    url: str
+    name: str
+    subscriber_count: int
+    description: str
+    links: list[dict[str, str]]
     found_by: str
 
 

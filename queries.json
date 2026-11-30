@@ -1,7 +1,24 @@
-[
-  "\"my video editing process\" youtube",
-  "\"how I edit my videos\" youtube channel",
-  "\"editing workflow\" \"premiere pro\" youtube",
-  "\"editing tips\" \"final cut pro\" youtube channel",
-  "behind the scenes video editing youtube channel"
-]
+{
+  "segment": "editing_creators",
+  "site": "site:youtube.com/watch",
+  "formats": [
+    "\"how I edit\"",
+    "\"editing workflow\"",
+    "\"b-roll\"",
+    "\"editing tips\"",
+    "\"best editing tools\"",
+    "\"AI editing\""
+  ],
+  "tools": [
+    "\"final cut pro\"",
+    "\"davinci resolve\"",
+    "\"premiere pro\"",
+    "\"descript\""
+  ],
+  "exclude": ["podcast", "reaction", "live", "shorts"],
+  "filters": {
+    "min_subs": 1000,
+    "max_subs": 200000,
+    "max_days_since_upload": 30
+  }
+}

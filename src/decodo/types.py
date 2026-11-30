@@ -115,6 +115,28 @@ class YoutubeChannelResponse(TypedDict):
     results: list[YoutubeChannelResultEntry]
 
 
+# ---- /scrape target=youtube_metadata ----
+
+class YoutubeMetadataResult(TypedDict):
+    channel_id: str
+    channel_url: str
+    uploader: str
+    uploader_id: str
+    uploader_url: str
+
+
+class YoutubeMetadataContent(TypedDict):
+    results: YoutubeMetadataResult
+
+
+class YoutubeMetadataResultEntry(TypedDict):
+    content: YoutubeMetadataContent
+
+
+class YoutubeMetadataResponse(TypedDict):
+    results: list[YoutubeMetadataResultEntry]
+
+
 # ---- /map ----
 
 class MapLink(TypedDict):

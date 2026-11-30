@@ -5,6 +5,7 @@ from .types import (
     ScrapeResponse,
     YoutubeChannelOptions,
     YoutubeChannelResponse,
+    YoutubeMetadataResponse,
     YoutubeSearchOptions,
 )
 
@@ -36,4 +37,11 @@ def youtube_channel(
     return cast(
         YoutubeChannelResponse,
         scrape(target="youtube_channel", query=handle_or_url, **kwargs),
+    )
+
+
+def youtube_metadata(video_id: str, **kwargs: Any) -> YoutubeMetadataResponse:
+    return cast(
+        YoutubeMetadataResponse,
+        scrape(target="youtube_metadata", query=video_id, **kwargs),
     )
