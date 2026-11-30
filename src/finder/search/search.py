@@ -11,7 +11,12 @@ def search(config: QueriesConfig, run: Run) -> list[Candidate]:
     candidates: list[Candidate] = []
     seen: set[str] = set()
 
-    for query, found_by in build_queries(config):
+    queries = build_queries(config)
+    max_queries = config.get("max_queries")
+    if max_queries is not None:
+        queries = queries[:max_queries]
+
+    for query, found_by in queries:
         try:
             result = decodo.search(query)
         except decodo.DecodoError:

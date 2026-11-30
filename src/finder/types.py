@@ -20,6 +20,8 @@ class QueriesConfig(TypedDict):
     exclude: NotRequired[list[str]]
     niche_keywords: NotRequired[list[str]]
     filters: NotRequired[Filters]
+    max_queries: NotRequired[int]
+    max_qualified: NotRequired[int]
 
 
 class Candidate(TypedDict):

@@ -20,5 +20,7 @@
     "min_subs": 1000,
     "max_subs": 200000,
     "max_days_since_upload": 30
-  }
+  },
+  "max_queries": 10,
+  "max_qualified": 10
 }
