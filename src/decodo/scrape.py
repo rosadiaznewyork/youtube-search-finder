@@ -1,5 +1,3 @@
-"""/scrape: single page or target template (e.g. youtube_channel, youtube_search)."""
-
 from typing import Any, Unpack, cast
 
 from .client import request
@@ -17,8 +15,6 @@ def scrape(
     url: str | None = None,
     **kwargs: Any,
 ) -> ScrapeResponse:
-    """Generic scrape call. Pass either `url` for a raw page, or
-    `target` + `query` for a template (e.g. youtube_channel, youtube_search)."""
     body: dict[str, Any] = {**kwargs}
     if target:
         body["target"] = target

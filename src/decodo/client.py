@@ -1,8 +1,3 @@
-"""Shared HTTP plumbing for the Decodo Web Data API.
-
-https://data.decodo.com/v1
-"""
-
 import os
 from typing import Any
 

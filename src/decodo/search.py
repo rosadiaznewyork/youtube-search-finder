@@ -1,5 +1,3 @@
-"""/search: real-time Google search results."""
-
 from typing import Unpack
 
 from .client import request

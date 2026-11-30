@@ -1,10 +1,3 @@
-"""Typed shapes for Decodo request options and responses.
-
-Field sets are based on Decodo's docs and live responses observed while
-building this client — endpoints may return additional fields not listed
-here.
-"""
-
 from typing import Any, Literal, NotRequired, TypedDict
 
 

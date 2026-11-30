@@ -1,5 +1,3 @@
-"""/crawl: scrape many pages of a site (asynchronous)."""
-
 import time
 from typing import Unpack
 
@@ -29,7 +27,6 @@ def crawl(
     timeout: int = 180,
     **kwargs: Unpack[CrawlOptions],
 ) -> CrawlResult:
-    """Start a crawl and block until it finishes (or times out)."""
     job = crawl_start(url, limit=limit, max_depth=max_depth, **kwargs)
     crawl_id = job["crawl_id"]
 
