@@ -33,7 +33,8 @@ def crawl(
     deadline = time.time() + timeout
     while time.time() < deadline:
         result = crawl_status(crawl_id)
-        if result.get("status") not in ("pending", "running"):
+        tasks = result.get("url", [])
+        if tasks and all(task.get("status") not in ("pending", "running") for task in tasks):
             return result
         time.sleep(poll_interval)
 

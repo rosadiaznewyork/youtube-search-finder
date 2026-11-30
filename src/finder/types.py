@@ -51,6 +51,13 @@ class Lead(TypedDict, total=False):
     email_source: str
 
 
+class OutputLead(TypedDict):
+    channel: str
+    url: str
+    subs: int
+    email: str
+
+
 class Metadata(TypedDict):
     run_id: str
     started_at: str

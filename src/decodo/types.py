@@ -170,10 +170,22 @@ class CrawlOptions(TypedDict, total=False):
 class CrawlJob(TypedDict):
     crawl_id: str
     status: str
+    url: str
+    crawl_status: str
+    results_tasks: str
     results_content: str
 
 
-class CrawlResult(TypedDict, total=False):
-    crawl_id: str
+class CrawlTask(TypedDict, total=False):
+    task_id: str
     status: str
-    content: Any
+    url: str
+    depth: int
+    content: str
+    content_error: str
+
+
+class CrawlResult(TypedDict):
+    crawl_id: str
+    url: list[CrawlTask]
+    total: int

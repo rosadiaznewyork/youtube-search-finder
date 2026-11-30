@@ -12,7 +12,10 @@ def search(config: QueriesConfig, run: Run) -> list[Candidate]:
     seen: set[str] = set()
 
     for query, found_by in build_queries(config):
-        result = decodo.search(query)
+        try:
+            result = decodo.search(query)
+        except decodo.DecodoError:
+            continue
         run.record_request("search")
         run.funnel["queries"] += 1
 

@@ -16,7 +16,10 @@ def check_fit(candidates: list[Candidate], config: QueriesConfig, run: Run) -> l
     channel_urls: dict[str, str] = {}
     for candidate in candidates:
         url = candidate["url"]
-        channel_url = url if is_channel_url(url) else resolve_channel_url(url, run)
+        try:
+            channel_url = url if is_channel_url(url) else resolve_channel_url(url, run)
+        except decodo.DecodoError:
+            continue
         if channel_url:
             channel_urls.setdefault(channel_url, candidate["found_by"])
 
@@ -24,7 +27,10 @@ def check_fit(candidates: list[Candidate], config: QueriesConfig, run: Run) -> l
 
     qualified: list[QualifiedChannel] = []
     for channel_url, found_by in channel_urls.items():
-        result = with_retry(lambda channel_url=channel_url: decodo.youtube_channel(channel_url))
+        try:
+            result = with_retry(lambda channel_url=channel_url: decodo.youtube_channel(channel_url))
+        except decodo.DecodoError:
+            continue
         run.record_request("scrape")
         try:
             channel = result["results"][0]["content"]["results"]
