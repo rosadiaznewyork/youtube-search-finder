@@ -10,9 +10,10 @@ def passes_fit(channel: ChannelResult, filters: Filters, keywords: set[str]) -> 
     if not (filters["min_subs"] <= subs <= filters["max_subs"]):
         return False
 
-    description = channel.get("description", "").lower()
-    if not any(keyword in description for keyword in keywords):
-        return False
+    if keywords:
+        description = channel.get("description", "").lower()
+        if not any(keyword in description for keyword in keywords):
+            return False
 
     videos = channel.get("videos", [])
     if videos:

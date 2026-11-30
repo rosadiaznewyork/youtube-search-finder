@@ -1,19 +1,25 @@
-from typing import Any, TypedDict
+from typing import Any, NotRequired, TypedDict
 
 
-class Filters(TypedDict):
+class Filters(TypedDict, total=False):
     min_subs: int
     max_subs: int
     max_days_since_upload: int
 
 
 class QueriesConfig(TypedDict):
+    """Everything about what to search for and what counts as a fit lives
+    here — swap this file per niche (e.g. "cool youtube builds") and nothing
+    in finder/ needs to change. Only segment and formats are required;
+    everything else has a permissive default."""
+
     segment: str
-    site: str
     formats: list[str]
-    tools: list[str]
-    exclude: list[str]
-    filters: Filters
+    site: NotRequired[str]
+    tools: NotRequired[list[str]]
+    exclude: NotRequired[list[str]]
+    niche_keywords: NotRequired[list[str]]
+    filters: NotRequired[Filters]
 
 
 class Candidate(TypedDict):

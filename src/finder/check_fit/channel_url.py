@@ -22,6 +22,5 @@ def resolve_channel_url(video_url: str, run: Run) -> str | None:
         content = result["results"][0]["content"]["results"]
     except (KeyError, IndexError):
         return None
-    # Prefer uploader_url (the @handle form) — youtube_channel's parser fails
-    # on channel_url's /channel/UC... id form.
+
     return content.get("uploader_url") or content.get("channel_url")
