@@ -15,8 +15,10 @@ back to the channel and checking if it fits your criteria.
 - **Python 3.11 or newer.** Check yours with `python3 --version`.
 - **A Decodo API key.** This is what actually pays for and performs the
   Google searches and YouTube scrapes — the finder doesn't work without
-  one. Sign up and grab a key from your
-  [Decodo dashboard](https://decodo.com/developers).
+  one. Grab a key from your [Decodo dashboard](https://decodo.com/developers).
+
+  🔗 [Try Decodo's Web Data API free](https://decodo.com?utm_medium=influencer&utm_source=Gauri+diaz&promoter_id=16032364&fpr=gauri-a360ee) — up to 10,000 requests/month, no card needed.
+  💸 Upgrading later? Use code `SCALE10` for 10% off.
 
 ## 2. Set up the project
 
