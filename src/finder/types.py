@@ -8,11 +8,6 @@ class Filters(TypedDict, total=False):
 
 
 class QueriesConfig(TypedDict):
-    """Everything about what to search for and what counts as a fit lives
-    here — swap this file per niche (e.g. "cool youtube builds") and nothing
-    in finder/ needs to change. Only segment and formats are required;
-    everything else has a permissive default."""
-
     segment: str
     formats: list[str]
     site: NotRequired[str]
@@ -22,6 +17,7 @@ class QueriesConfig(TypedDict):
     filters: NotRequired[Filters]
     max_queries: NotRequired[int]
     max_qualified: NotRequired[int]
+    include_articles: NotRequired[bool]
 
 
 class Candidate(TypedDict):
@@ -37,6 +33,8 @@ class QualifiedChannel(TypedDict):
     description: str
     links: list[dict[str, str]]
     found_by: str
+    video_url: str | None
+    video_title: str | None
 
 
 class Funnel(TypedDict):
@@ -56,7 +54,7 @@ class Requests(TypedDict):
 
 class Lead(TypedDict, total=False):
     found_by: str
-    email_source: str
+    email_source: str | None
 
 
 class OutputLead(TypedDict):
@@ -64,6 +62,8 @@ class OutputLead(TypedDict):
     url: str
     subs: int
     email: str
+    video_url: str | None
+    video_title: str | None
 
 
 class Metadata(TypedDict):

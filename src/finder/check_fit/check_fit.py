@@ -4,20 +4,13 @@ import decodo
 
 from ..run import Run
 from ..types import Candidate, QualifiedChannel, QueriesConfig
-from .channel_url import is_channel_url, resolve_channel_url
+from .channel_url import channel_query, is_channel_url, resolve_channel_url
 from .niche_keywords import niche_keywords
 from .parse_count import parse_count
 from .passes_fit import passes_fit
 from .retry import with_retry
 
-# Decodo's youtube_channel parser gets noticeably less reliable under burst
-# load — the same channels that fail back-to-back succeed reliably once
-# spaced out. This trades a bit of speed for a much lower failure rate.
 REQUEST_PACING_S = 2.0
-
-# How many channel candidates to resolve per qualified channel wanted, when
-# max_qualified is set — without this, max_qualified only bounds the second
-# loop and resolving every candidate from search() can still take forever.
 CANDIDATE_BUFFER_FACTOR = 5
 
 
@@ -32,35 +25,38 @@ def check_fit(candidates: list[Candidate], config: QueriesConfig, run: Run) -> l
     max_qualified = config.get("max_qualified")
     max_candidates = max_qualified * CANDIDATE_BUFFER_FACTOR if max_qualified is not None else None
 
-    channel_urls: dict[str, str] = {}
+    channel_urls: dict[str, tuple[str, str | None, str | None]] = {}
     for i, candidate in enumerate(candidates, start=1):
         if max_candidates is not None and len(channel_urls) >= max_candidates:
             break
         url = candidate["url"]
         if is_channel_url(url):
-            channel_urls.setdefault(url, candidate["found_by"])
+            channel_urls.setdefault(url, (candidate["found_by"], None, None))
             continue
         print(f"  resolving {i}/{len(candidates)}: {url}")
         try:
-            channel_url = resolve_channel_url(url, run)
+            resolved = resolve_channel_url(url, run)
         except decodo.DecodoError:
             continue
         finally:
             time.sleep(REQUEST_PACING_S)
-        if channel_url:
-            channel_urls.setdefault(channel_url, candidate["found_by"])
+        if resolved:
+            channel_url, metadata_title = resolved
+            title = candidate["title"] or metadata_title
+            channel_urls.setdefault(channel_url, (candidate["found_by"], url, title))
         if i % 5 == 0:
             run.save_metadata()
 
     run.funnel["channels"] = len(channel_urls)
 
     qualified: list[QualifiedChannel] = []
-    for i, (channel_url, found_by) in enumerate(channel_urls.items(), start=1):
+    for i, (channel_url, (found_by, video_url, video_title)) in enumerate(channel_urls.items(), start=1):
         if max_qualified is not None and len(qualified) >= max_qualified:
             break
         print(f"  checking fit {i}/{len(channel_urls)}: {channel_url}")
         try:
-            result = with_retry(lambda channel_url=channel_url: decodo.youtube_channel(channel_url))
+            query = channel_query(channel_url)
+            result = with_retry(lambda query=query: decodo.youtube_channel(query))
         except decodo.DecodoError:
             continue
         finally:
@@ -84,6 +80,8 @@ def check_fit(candidates: list[Candidate], config: QueriesConfig, run: Run) -> l
             "description": channel.get("description", ""),
             "links": channel.get("links", []),
             "found_by": found_by,
+            "video_url": video_url,
+            "video_title": video_title,
         })
 
     run.save_metadata()

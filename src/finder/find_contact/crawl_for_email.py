@@ -24,8 +24,6 @@ def _candidate_paths(website_url: str, run: Run, limit: int = 3) -> list[str]:
 
 
 def crawl_for_email(website_url: str, run: Run) -> tuple[str, str] | None:
-    """Returns (email, source_url) for the first email found among the
-    site's contact-ish pages, or None."""
     for page_url in _candidate_paths(website_url, run):
         try:
             crawl_result = decodo.crawl(page_url, limit=1, max_depth=1)

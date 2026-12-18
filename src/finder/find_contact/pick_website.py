@@ -17,6 +17,12 @@ SOCIAL_HOSTS = {
     "pinterest.com",
     "linktr.ee",
     "snapchat.com",
+    "topmate.io",
+    "buymeacoffee.com",
+    "ko-fi.com",
+    "gumroad.com",
+    "beacons.ai",
+    "stan.store",
 }
 
 

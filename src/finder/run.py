@@ -55,6 +55,5 @@ class Run:
         (self.dir / "metadata.json").write_text(json.dumps(self.to_metadata(), indent=2))
 
     def save_output(self, leads: list[Any]) -> None:
-        # Call only once the full funnel has produced the qualified-leads list.
         (self.dir / "output.json").write_text(json.dumps(leads, indent=2))
         self.save_metadata()

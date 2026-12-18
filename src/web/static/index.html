@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leads Finder</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/filters.css" />
+  <link rel="stylesheet" href="css/results.css" />
+  <link rel="stylesheet" href="css/channel-row.css" />
+  <link rel="stylesheet" href="css/video-card.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" class="logo-icon" aria-hidden="true">
+        <rect width="24" height="24" rx="6" fill="#FF0000" />
+        <path d="M10 8l6 4-6 4V8z" fill="white" />
+      </svg>
+      <span class="brand-name">Leads Finder</span>
+    </div>
+
+    <div class="search-wrap">
+      <div class="search-box">
+        <input id="search-input" type="text" placeholder="Search channels, niches, formats... (comma-separate phrases for a live search)" autocomplete="off" />
+      </div>
+      <button id="search-btn" class="search-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+      </button>
+    </div>
+
+    <button id="run-live-btn" class="run-live-btn" title="Run the full search → check-fit → find-contact pipeline live for this query, including articles that link to a video (uses Decodo API credits, takes a few minutes). Comma-separate multiple phrases to search for all of them.">
+      Run live search
+    </button>
+
+    <div class="spacer"></div>
+  </header>
+
+  <div id="run-banner" class="run-banner" hidden>
+    <span id="run-banner-text"></span>
+  </div>
+
+  <div class="filters-row" id="filters-row">
+    <span class="filters-label">Filters</span>
+
+    <div class="filter-chip" id="subs-chip">
+      <span>Subscribers</span>
+      <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg>
+      <div class="filter-popover" id="subs-popover">
+        <label>
+          Min subscribers
+          <input type="number" id="min-subs" min="0" placeholder="0" />
+        </label>
+        <label>
+          Max subscribers
+          <input type="number" id="max-subs" min="0" placeholder="Any" />
+        </label>
+      </div>
+    </div>
+
+    <button class="filter-chip clear-chip" id="clear-filters">Clear all</button>
+
+    <div class="view-toggle" id="view-toggle">
+      <button class="view-btn active" data-view="videos">Videos</button>
+      <button class="view-btn" data-view="channels">Channels</button>
+    </div>
+
+    <span class="result-count" id="result-count"></span>
+  </div>
+
+  <main class="results" id="results">
+    <div class="empty-state" id="empty-state">Loading leads…</div>
+  </main>
+
+  <template id="row-template">
+    <a class="channel-row" target="_blank" rel="noopener">
+      <div class="avatar"></div>
+      <div class="row-body">
+        <div class="row-top">
+          <span class="channel-name"></span>
+          <span class="subs-count"></span>
+        </div>
+        <div class="row-meta">
+          <span class="segment-badge"></span>
+          <span class="found-by"></span>
+        </div>
+        <div class="row-contact">
+          <span class="email-chip"></span>
+          <span class="video-link"></span>
+        </div>
+      </div>
+    </a>
+  </template>
+
+  <template id="video-card-template">
+    <a class="video-card" target="_blank" rel="noopener">
+      <div class="thumb-wrap">
+        <img class="thumb" loading="lazy" />
+        <div class="thumb-fallback"></div>
+      </div>
+      <div class="video-card-body">
+        <div class="avatar video-avatar"></div>
+        <div class="video-card-text">
+          <div class="video-title"></div>
+          <div class="video-channel-name"></div>
+          <div class="video-meta">
+            <span class="subs-count"></span>
+            <span class="segment-badge"></span>
+          </div>
+          <div class="row-contact">
+            <span class="email-chip"></span>
+          </div>
+        </div>
+      </div>
+    </a>
+  </template>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@ def find_contact(channels: list[QualifiedChannel], run: Run) -> list[OutputLead]
 
     for channel in channels:
         email = find_email(channel["description"])
-        email_source = channel["url"]
+        email_source: str | None = channel["url"]
 
         if not email:
             website = pick_website(channel["links"])
@@ -19,16 +19,19 @@ def find_contact(channels: list[QualifiedChannel], run: Run) -> list[OutputLead]
                 if found:
                     email, email_source = found
 
-        if not email:
-            continue
+        if email:
+            run.funnel["with_email"] += 1
+        else:
+            email_source = None
 
-        run.funnel["with_email"] += 1
         run.leads[channel["url"]] = {"found_by": channel["found_by"], "email_source": email_source}
         leads.append({
             "channel": channel["name"],
             "url": channel["url"],
             "subs": channel["subscriber_count"],
-            "email": email,
+            "email": email or "",
+            "video_url": channel["video_url"],
+            "video_title": channel["video_title"],
         })
 
     run.save_output(leads)

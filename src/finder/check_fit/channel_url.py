@@ -11,7 +11,14 @@ def is_channel_url(url: str) -> bool:
     return bool(segments) and (segments[0].startswith("@") or segments[0] in ("channel", "c", "user"))
 
 
-def resolve_channel_url(video_url: str, run: Run) -> str | None:
+def channel_query(channel_url: str) -> str:
+    segments = [s for s in urlparse(channel_url).path.split("/") if s]
+    if segments and segments[0].startswith("@"):
+        return segments[0]
+    return "/".join(segments) if segments else channel_url
+
+
+def resolve_channel_url(video_url: str, run: Run) -> tuple[str, str | None] | None:
     video_id = parse_qs(urlparse(video_url).query).get("v", [None])[0]
     if not video_id:
         return None
@@ -23,4 +30,7 @@ def resolve_channel_url(video_url: str, run: Run) -> str | None:
     except (KeyError, IndexError):
         return None
 
-    return content.get("uploader_url") or content.get("channel_url")
+    channel_url = content.get("uploader_url") or content.get("channel_url")
+    if not channel_url:
+        return None
+    return channel_url, content.get("title")

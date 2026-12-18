@@ -1,25 +1,18 @@
 {
-  "segment": "editing_creators",
+  "segment": "indie_builders",
   "site": "site:youtube.com/watch",
   "formats": [
-    "\"how I edit\"",
-    "\"editing workflow\"",
-    "\"b-roll\"",
-    "\"editing tips\"",
-    "\"best editing tools\"",
-    "\"AI editing\""
-  ],
-  "tools": [
-    "\"final cut pro\"",
-    "\"davinci resolve\"",
-    "\"premiere pro\"",
-    "\"descript\""
+    "\"built this solo\"",
+    "\"i built this in a weekend\"",
+    "\"indie hacker journey\"",
+    "\"build in public\"",
+    "\"i built a saas\"",
+    "\"solo founder\""
   ],
   "exclude": ["podcast", "reaction", "live", "shorts"],
   "filters": {
-    "min_subs": 1000,
-    "max_subs": 200000,
-    "max_days_since_upload": 30
+    "min_subs": 500,
+    "max_subs": 1500000
   },
   "max_queries": 10,
   "max_qualified": 10

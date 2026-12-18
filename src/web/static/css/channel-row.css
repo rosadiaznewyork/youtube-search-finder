@@ -1,0 +1,48 @@
+.channel-row {
+  display: flex;
+  gap: 16px;
+  padding: 16px 8px;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+  border-radius: 8px;
+}
+
+.channel-row:hover { background: var(--surface); }
+
+.row-body { min-width: 0; flex: 1; }
+
+.row-top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.channel-name {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.row-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.found-by {
+  color: var(--text-dim);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.video-link {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.video-link a { color: inherit; }

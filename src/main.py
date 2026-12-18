@@ -20,7 +20,7 @@ def main() -> None:
     leads = find_contact(qualified, run)
     print(f"{len(leads)} lead(s) with an email:")
     for lead in leads:
-        print(f"  - {lead['channel']}  {lead['email']}  ({lead['subs']} subs)")
+        print(f"  - {lead['channel']}  {lead['email']}  ({lead['subs']} subs)  found via {lead['video_url']}")
 
     print(f"output written to runs/{run.run_id}/output.json")
 
